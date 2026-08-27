@@ -142,3 +142,8 @@ index · **DSH** disproportionate share · **HRRP** Hospital Readmissions Reduct
 - Hospitals below the minimum case volume for a measure are excluded by CMS (shown as a
   footnote / null ERR); they're dropped, not imputed.
 - One program year. Trend analysis needs the archived prior-year files.
+
+## License
+
+Code in this repo is MIT (see `LICENSE`). The underlying data is from the CMS Provider Data
+Catalog and is in the U.S. public domain; it is downloaded at runtime, not redistributed here.

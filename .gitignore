@@ -1,3 +1,6 @@
+# generated report tables (regenerate with src/analysis.py); figures are kept
+reports/*.csv
+
 # data (regenerate with src/download_data.py)
 data/raw/*
 data/processed/*
