@@ -1,0 +1,19 @@
+# data (regenerate with src/download_data.py)
+data/raw/*
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# python
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# os / editor
+.DS_Store
+.vscode/
+.idea/
+
+# notebook outputs are kept in git on purpose (they show the analysis);
+# strip them with `jupyter nbconvert --clear-output` if they get large
