@@ -1,5 +1,7 @@
 # Hospital Readmissions: Who Gets Penalized, and Why
 
+**Tools:** Python (pandas, statsmodels, matplotlib/seaborn) · SQL (T-SQL / DuckDB) · Jupyter · public CMS data via API
+
 An analysis of the **CMS Hospital Readmissions Reduction Program (HRRP)** — which hospitals
 are penalized for excess 30-day readmissions, how the penalty is structured, what hospital
 characteristics predict worse performance, and what it would take for a given hospital to
@@ -9,6 +11,14 @@ climb back above the payment-neutral line.
 > department would scope the work — an executive summary, a reproducible pipeline, SQL that
 > mirrors what you'd run against an Epic Clarity / Caboodle warehouse, and a simulation the
 > service-line leaders would actually ask for.
+
+**Skills demonstrated**
+
+- **Data engineering:** automated download from the CMS Provider Data Catalog API, cleaning raw files into a tidy hospital-by-measure table
+- **SQL:** warehouse-style T-SQL with CTEs, window functions and observed-to-expected (O/E) logic
+- **Statistics:** grouped comparisons and a linear model of readmission performance on hospital characteristics
+- **Business framing:** a "what would it take" simulation that turns ratios into readmissions avoided and dollars
+- **Communication:** executive summary, clear charts, stated assumptions and caveats
 
 ---
 
@@ -34,6 +44,20 @@ re-run the notebook to refresh these numbers).*
   counts, the median hospital would need to avoid **~4** readmissions to reach O/E parity on
   its flagged measures — a modeled **~$61K** in attached Medicare payments (at an assumed
   $15,200/readmission). The largest single-hospital exposure exceeds **$3M**.
+
+### Key charts
+
+**Share of hospitals worse than expected, by condition**
+
+![Share of hospitals worse than expected by condition](reports/figures/01_pct_worse_by_condition.png)
+
+**Excess Readmission Ratio by hospital ownership**
+
+![ERR by ownership](reports/figures/02_err_by_ownership.png)
+
+**Readmissions a penalized hospital would need to avoid, by condition**
+
+![Readmissions to avoid by condition](reports/figures/05_readmissions_to_avoid_by_condition.png)
 
 ---
 
@@ -85,7 +109,7 @@ characteristic analysis. Noted as a stretch goal in the notebook.
 hospital-readmissions-analysis/
 ├── README.md
 ├── requirements.txt
-├── Makefile                      # `make data` then `make clean-data`
+├── Makefile                      # `make all` runs download -> clean -> analysis
 ├── data/
 │   ├── raw/                      # downloaded CMS CSVs (gitignored)
 │   └── processed/                # tidy analysis tables (gitignored)
@@ -117,7 +141,7 @@ python src/analysis.py             # -> console summary + reports/figures/*.png
 jupyter lab notebooks/01_readmissions_analysis.ipynb
 ```
 
-Or `make data && make clean-data && make analysis`.
+Or run all three steps with `make all`.
 
 ## SQL
 
