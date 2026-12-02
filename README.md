@@ -18,6 +18,7 @@ climb back above the payment-neutral line.
 - **SQL:** warehouse-style T-SQL with CTEs, window functions and observed-to-expected (O/E) logic
 - **Statistics:** grouped comparisons and a linear model of readmission performance on hospital characteristics
 - **Business framing:** a "what would it take" simulation that turns ratios into readmissions avoided and dollars
+- **BI modelling:** a star schema and DAX measure layer for a Power BI report built on the same data
 - **Communication:** executive summary, clear charts, stated assumptions and caveats
 
 ---
@@ -58,6 +59,16 @@ re-run the notebook to refresh these numbers).*
 **Readmissions a penalized hospital would need to avoid, by condition**
 
 ![Readmissions to avoid by condition](reports/figures/05_readmissions_to_avoid_by_condition.png)
+
+### Power BI dashboard
+
+The same data feeds a three-page Power BI report — a national overview, performance by
+hospital characteristic, and a per-hospital "escape the penalty" view.
+
+- [`src/export_powerbi.py`](src/export_powerbi.py) — reshapes the tidy table into a star
+  schema (one fact table, two dimensions) under `data/powerbi/`
+- [`powerbi/BUILD_GUIDE.md`](powerbi/BUILD_GUIDE.md) — the full build: data model, DAX
+  measures, and the page-by-page visual spec
 
 ---
 
@@ -112,11 +123,13 @@ hospital-readmissions-analysis/
 ├── Makefile                      # `make all` runs download -> clean -> analysis
 ├── data/
 │   ├── raw/                      # downloaded CMS CSVs (gitignored)
-│   └── processed/                # tidy analysis tables (gitignored)
+│   ├── processed/                # tidy analysis tables (gitignored)
+│   └── powerbi/                  # star-schema CSVs for Power BI (gitignored)
 ├── src/
 │   ├── download_data.py          # pull the 3 CMS files
 │   ├── clean.py                  # raw -> tidy: one row per hospital-measure
-│   └── analysis.py               # ERR summaries, characteristic breakdowns, penalty sim
+│   ├── analysis.py               # ERR summaries, characteristic breakdowns, penalty sim
+│   └── export_powerbi.py         # tidy table -> star schema for Power BI
 ├── sql/
 │   ├── 01_schema.sql             # table DDL (T-SQL flavored)
 │   ├── 02_penalty_summary.sql    # % of hospitals penalized, by measure & state
@@ -124,6 +137,8 @@ hospital-readmissions-analysis/
 │   └── 04_escape_the_penalty.sql # readmissions-to-avoid simulation
 ├── notebooks/
 │   └── 01_readmissions_analysis.ipynb   # the narrative analysis + figures
+├── powerbi/
+│   └── BUILD_GUIDE.md            # step-by-step Power BI build (model, DAX, visuals)
 └── reports/
     └── figures/                  # exported charts for the README / dashboard
 ```
@@ -137,6 +152,7 @@ pip install -r requirements.txt
 python src/download_data.py        # -> data/raw/*.csv
 python src/clean.py                # -> data/processed/hospital_measure.parquet
 python src/analysis.py             # -> console summary + reports/figures/*.png
+python src/export_powerbi.py       # -> data/powerbi/*.csv (for the dashboard)
 
 jupyter lab notebooks/01_readmissions_analysis.ipynb
 ```
