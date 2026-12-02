@@ -7,6 +7,10 @@ data/processed/*
 !data/raw/.gitkeep
 !data/processed/.gitkeep
 
+# Power BI star-schema exports (regenerate with src/export_powerbi.py)
+data/powerbi/*
+!data/powerbi/.gitkeep
+
 # python
 .venv/
 __pycache__/
