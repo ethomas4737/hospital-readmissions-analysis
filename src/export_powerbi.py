@@ -10,6 +10,11 @@ Writes to data/powerbi/:
     dim_hospital.csv      one row per hospital   (the "who")
     dim_condition.csv     one row per condition  (the "what")
     fact_readmissions.csv one row per hospital-measure (the numbers)
+    hrrp_powerbi.xlsx     the same three tables as three sheets
+
+The .xlsx exists for the browser build: Power BI's web "Get data" takes one
+workbook and reads each sheet as a table, which is one upload instead of three.
+Power BI Desktop is happy with either. Skipped with a note if openpyxl is missing.
 
 Why a star schema rather than one flat file
 -------------------------------------------
@@ -143,10 +148,21 @@ def main() -> None:
     dim_condition.to_csv(OUT / "dim_condition.csv", index=False)
     fact.to_csv(OUT / "fact_readmissions.csv", index=False)
 
+    try:
+        with pd.ExcelWriter(OUT / "hrrp_powerbi.xlsx", engine="openpyxl") as xl:
+            fact.to_excel(xl, sheet_name="fact_readmissions", index=False)
+            dim_hospital.to_excel(xl, sheet_name="dim_hospital", index=False)
+            dim_condition.to_excel(xl, sheet_name="dim_condition", index=False)
+        wrote_xlsx = True
+    except ImportError:
+        wrote_xlsx = False
+
     print(f"dim_hospital.csv       {len(dim_hospital):>7,} rows")
     print(f"dim_condition.csv      {len(dim_condition):>7,} rows")
     print(f"fact_readmissions.csv  {len(fact):>7,} rows "
           f"({int(fact['is_scored'].sum()):,} scored)")
+    print("hrrp_powerbi.xlsx      " + ("all three, as sheets" if wrote_xlsx
+          else "SKIPPED - pip install openpyxl"))
     print(f"\nwrote {OUT}/ — next: follow powerbi/BUILD_GUIDE.md")
 
 
