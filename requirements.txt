@@ -7,3 +7,4 @@ seaborn>=0.13
 jupyterlab>=4.0
 statsmodels>=0.14
 duckdb>=0.10
+openpyxl>=3.1
