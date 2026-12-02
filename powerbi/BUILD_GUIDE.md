@@ -3,16 +3,19 @@
 A step-by-step build of a three-page Power BI report on the HRRP data, using the
 star schema produced by `src/export_powerbi.py`.
 
-Budget about 1½–2 hours the first time. Everything here uses Power BI Desktop
-(free, Windows only — download from the Microsoft Store or
-[powerbi.microsoft.com/desktop](https://powerbi.microsoft.com/desktop/)).
+Budget about 1½–2 hours the first time.
+
+**Two ways to build it.** Power BI Desktop (free, Windows only — from the Microsoft
+Store or [powerbi.microsoft.com/desktop](https://powerbi.microsoft.com/desktop/)), or
+the Power BI service in a browser, which works on any OS including macOS. The steps
+below are written for Desktop; the next section maps them onto the browser.
 
 **Before you start**
 
 ```bash
 python src/download_data.py
 python src/clean.py
-python src/export_powerbi.py      # -> data/powerbi/*.csv
+python src/export_powerbi.py      # -> data/powerbi/*.csv + hrrp_powerbi.xlsx
 ```
 
 That last command writes three files:
@@ -22,6 +25,46 @@ That last command writes three files:
 | `dim_hospital.csv` | one row per hospital | the "who" — ownership, type, star rating, state |
 | `dim_condition.csv` | one row per condition | the "what" — six HRRP conditions |
 | `fact_readmissions.csv` | one row per hospital × condition | the numbers — ERR, counts, dollars |
+
+…plus `hrrp_powerbi.xlsx`, the same three tables as three sheets in one workbook. The
+CSVs suit Desktop; the workbook is one upload instead of three in the browser.
+
+---
+
+## Building in the browser instead (macOS, or no Windows machine)
+
+Power BI Desktop has no Mac version, but web modelling in the Power BI service now
+covers relationships, DAX measures and Power Query, so this guide works online with a
+handful of changes.
+
+Sign in at [app.powerbi.com](https://app.powerbi.com) with a **work or school account** —
+a personal Gmail or Outlook address can't register for Power BI, but a university
+address can.
+
+| Step below | What to do in the browser |
+|---|---|
+| Step 1, load the data | **My workspace → Upload / Get data**, and upload `hrrp_powerbi.xlsx`. Each sheet becomes a table. |
+| Step 2, the model | Open the semantic model → **Open data model** for the same drag-to-join relationship view |
+| Step 3, measures | Same DAX, typed into the model editor's formula bar |
+| Steps 4–6, the pages | Same report editor, same visuals, same field wells |
+| Step 8, shipping | The report lives in My workspace. Screenshots are the deliverable for the repo; grab a `.pbix` from the report's File menu if the option is there. |
+
+Four differences worth knowing before you start:
+
+- **Relationship autodetect doesn't run in the web model editor.** You create both
+  relationships by hand — which is what Step 2 tells you to do anyway.
+- **Sort-by-column and data category may not be exposed in the web editor.** If you
+  can't find them: put `rating_band_sort` on the axis instead of `rating_band` to get
+  the star bands in order, and use a bar chart by state instead of the filled map.
+- **A free licence gives you My workspace only.** That's enough to build everything
+  here and view it yourself. You can't share a workspace, and **Publish to web** — the
+  route to a public portfolio link — can be switched off by your organisation's Power
+  BI admin, so check before you count on it.
+- **Model editing can sit behind a tenant setting** ("Users can edit data models in the
+  Power BI service"). If **Open data model** isn't there, that's why, and your admin
+  controls it.
+
+Everything else — the measures, the page layouts, the judgement calls — is identical.
 
 ---
 
